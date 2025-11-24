@@ -85,7 +85,7 @@ export default function SwapForm() {
       </div>
 
       <div className="px-4 pt-4 pb-2 rounded-xl border bg-white shadow-sm">
-        <div className="flex items-center gap-3 mt-2">
+        <div className="flex items-center gap-3 mt-2 flex-wrap">
           <div className="flex-1">
             <TokenDropdown
               tokens={tokens}
@@ -95,19 +95,21 @@ export default function SwapForm() {
               loading={loading}
             />
           </div>
-          <CommonInput
-            label="Amount"
-            value={amount}
-            onChange={onChangeFrom}
-            type="number"
-            placeholder="0.0"
-            inputMode="decimal"
-            name="amount"
-            step="0.01"
-            tabIndex={1}
-            debounce={300}
-            error={errorFrom}
-          />
+          <div className="flex-1">
+            <CommonInput
+              label="Amount"
+              value={amount}
+              onChange={onChangeFrom}
+              type="number"
+              placeholder="0.0"
+              inputMode="decimal"
+              name="amount"
+              step="0.01"
+              tabIndex={1}
+              debounce={300}
+              error={errorFrom}
+            />
+          </div>
         </div>
       </div>
 
@@ -126,7 +128,7 @@ export default function SwapForm() {
       </div>
 
       <div className="px-4 pt-4 pb-2 rounded-xl border bg-white shadow-sm">
-        <div className="flex items-center gap-3 mt-2">
+        <div className="flex items-center gap-3 mt-2 flex-wrap">
           <div className="flex-1">
             <TokenDropdown
               tokens={tokens}
@@ -136,21 +138,28 @@ export default function SwapForm() {
               loading={loading}
             />
           </div>
-          <CommonInput
-            label="Estimated Receive"
-            value={
-              amount && rate && !errorFrom
-                ? (parseFloat(amount) * rate).toFixed(6)
-                : "0.0"
-            }
-            type="number"
-            onChange={() => {}}
-            placeholder="0.0"
-            disabled
-            name="to"
-            step="0.01"
-            tabIndex={1}
-          />
+          <div className="flex-1">
+            <CommonInput
+              label="Estimated Receive"
+              value={
+                amount && rate && !errorFrom
+                  ? (parseFloat(amount) * rate).toFixed(6)
+                  : "0.0"
+              }
+              type="number"
+              onChange={() => {}}
+              placeholder="0.0"
+              disabled
+              name="to"
+              step="0.01"
+              tabIndex={1}
+              classes={
+                {
+                  // container: "fl"
+                }
+              }
+            />
+          </div>
         </div>
       </div>
       <div className="text-sm text-center text-gray-600 my-4 min-h-6">

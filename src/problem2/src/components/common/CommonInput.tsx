@@ -16,6 +16,11 @@ interface CommonInputProps
   error?: string;
   debounce?: number;
   width?: number | string;
+  classes?: {
+    container?: string;
+    input?: string;
+    label?: string;
+  };
 }
 
 const CommonInput: React.FC<CommonInputProps> = ({
@@ -26,7 +31,8 @@ const CommonInput: React.FC<CommonInputProps> = ({
   error,
   className,
   debounce = 0,
-  width = 200,
+  width,
+  classes = {},
   ...props
 }) => {
   const [internalValue, setInternalValue] = useState(value);
@@ -47,12 +53,22 @@ const CommonInput: React.FC<CommonInputProps> = ({
 
   return (
     <div
-      className="w-full flex flex-col gap-1"
+      className={twMerge(
+        "w-full flex flex-col gap-1 min-w-40",
+        classes.container
+      )}
       style={{
         width,
       }}
     >
-      <div className="text-sm font-semibold text-gray-700">{label}</div>
+      <div
+        className={twMerge(
+          "text-sm text-nowrap font-semibold text-gray-700",
+          classes.label
+        )}
+      >
+        {label}
+      </div>
 
       <div
         className={twMerge(
@@ -66,7 +82,8 @@ const CommonInput: React.FC<CommonInputProps> = ({
         <input
           className={twMerge(
             "w-full outline-none bg-transparent",
-            props.type === "number" ? "text-right" : "text-left"
+            props.type === "number" ? "text-right" : "text-left",
+            classes.input
           )}
           value={internalValue}
           onChange={(e) => setInternalValue(e.target.value)}

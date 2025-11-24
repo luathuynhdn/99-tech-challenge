@@ -97,7 +97,7 @@ const TokenDropdown: React.FC<DropdownProps> = ({
           selectRef.current = elRef;
         }
       }}
-      className="relative w-full min-w-48 flex flex-col gap-1"
+      className="relative w-full min-w-40 flex flex-col gap-1"
       tabIndex={0}
     >
       <div className="text-sm font-semibold text-gray-700">{label}</div>
@@ -106,7 +106,7 @@ const TokenDropdown: React.FC<DropdownProps> = ({
         type="button"
         onClick={() => setFocus((x) => !x)}
         className={twMerge(
-          `w-full min-w-48 flex items-center gap-2 relative
+          `w-full min-w-40 flex items-center gap-2 relative
           px-3 py-2 rounded-xl bg-white shadow-sm border cursor-pointer
           border-gray-300 hover:border-indigo-400 transition`,
           focus ? "border-indigo-400" : "",
